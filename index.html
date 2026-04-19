@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lux Watches | Precision Timepieces</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#d4af37;
+  --gold-dim:rgba(212,175,55,0.15);
+  --bg:#121212;
+  --bg2:#1a1a1a;
+  --bg3:#222;
+  --text:#f0f0f0;
+  --muted:#999;
+  --error:#e53935;
+  --nav-h:68px;
+  --serif:'Cormorant Garamond',serif;
+  --sans:'Montserrat',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.6;overflow-x:hidden;min-height:100vh}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.2}
+
+/* PAGE SYSTEM */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;
+  background:rgba(18,18,18,0.97);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(212,175,55,0.13);
+}
+.logo{
+  font-family:var(--serif);font-size:clamp(1.2rem,3vw,1.6rem);font-weight:600;
+  letter-spacing:.25em;color:var(--gold);cursor:pointer
+}
+.nav-links{display:flex;list-style:none;align-items:center;gap:clamp(.7rem,2vw,1.8rem)}
+.nav-links a,.nav-links button.nav-btn{
+  font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);background:none;border:none;cursor:pointer;
+  font-family:var(--sans);font-weight:300;
+  transition:color .3s;white-space:nowrap;padding:0
+}
+.nav-links a:hover,.nav-links button.nav-btn:hover{color:var(--gold)}
+.nav-links a.active,.nav-links button.nav-btn.active{color:var(--gold)}
+
+/* hamburger */
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  cursor:pointer;background:none;border:none;padding:4px;z-index:1100
+}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);transition:all .3s;border-radius:2px}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:900}
+.nav-overlay.open{display:block}
+
+/* BTN */
+.btn{
+  display:inline-block;padding:.7rem 1.8rem;
+  background:transparent;color:var(--gold);
+  border:1px solid var(--gold);
+  font-family:var(--sans);font-size:.73rem;font-weight:500;
+  letter-spacing:.15em;text-transform:uppercase;cursor:pointer;
+  transition:background .3s,color .3s,transform .2s;
+}
+.btn:hover{background:var(--gold);color:#000;transform:translateY(-2px)}
+.btn-block{display:block;width:100%;text-align:center}
+
+/* SECTION BASE */
+.page-body{padding:calc(var(--nav-h) + 3rem) 5% 4rem}
+
+/* SECTION TITLE */
+.section-title{
+  font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.8rem);
+  text-align:center;letter-spacing:.1em;margin-bottom:3rem;
+  position:relative;
+}
+.section-title::after{
+  content:'';display:block;width:50px;height:1px;
+  background:var(--gold);margin:1rem auto 0
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeUp .8s ease forwards}
+
+/* ====== HOME ====== */
+.hero{
+  min-height:90vh;display:flex;align-items:center;justify-content:space-between;gap:3rem;
+  padding:calc(var(--nav-h)+3rem) 5% 5rem;
+  background:linear-gradient(135deg,var(--bg) 0%,#1a1a1a 100%);
+  position:relative;overflow:hidden;
+}
+.hero-content{flex:1;max-width:560px;z-index:2}
+.hero-content h1{font-size:clamp(2rem,5vw,3.8rem)}
+.hero-content p{font-size:clamp(.95rem,2vw,1.15rem);color:var(--muted);margin:1.5rem 0 2.5rem;line-height:1.9}
+.hero-img-wrap{flex:1;display:flex;justify-content:center;align-items:center}
+.hero-img{
+  width:100%;max-width:460px;border-radius:8px;
+  box-shadow:0 20px 60px rgba(0,0,0,.85);
+  transform:perspective(1000px) rotateY(-15deg);transition:transform .5s
+}
+.hero-img:hover{transform:perspective(1000px) rotateY(0) scale(1.04)}
+.glow{
+  position:absolute;width:500px;height:500px;
+  background:radial-gradient(circle,rgba(212,175,55,.1) 0%,transparent 70%);
+  top:50%;right:5%;transform:translateY(-50%);border-radius:50%;pointer-events:none
+}
+.featured-section{padding:4rem 5%}
+.featured-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;margin-top:1rem
+}
+.watch-card{
+  background:var(--bg2);border-radius:8px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.04);
+  transition:transform .3s,box-shadow .3s
+}
+.watch-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.watch-card img{width:100%;height:clamp(200px,28vw,290px);object-fit:cover;transition:transform .5s}
+.watch-card:hover img{transform:scale(1.08)}
+.watch-info{padding:1.5rem;text-align:center}
+.watch-info h3{color:var(--gold);margin-bottom:.4rem;font-size:clamp(1rem,2.5vw,1.2rem)}
+.watch-info p{color:var(--muted);margin-bottom:1.2rem;font-size:.95rem}
+
+/* ====== GALLERY ====== */
+.gallery-intro{text-align:center;max-width:580px;margin:0 auto 3rem;color:var(--muted);line-height:1.85;font-size:clamp(.88rem,2vw,.98rem)}
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem
+}
+.gallery-item{
+  position:relative;overflow:hidden;border-radius:8px;
+  aspect-ratio:1;background:var(--bg2)
+}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s;display:block}
+.gallery-overlay{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent,rgba(0,0,0,.92));
+  padding:2rem 1rem 1rem;
+  transform:translateY(100%);transition:transform .4s;
+  display:flex;flex-direction:column;align-items:center;text-align:center
+}
+.gallery-item:hover img{transform:scale(1.1)}
+.gallery-item:hover .gallery-overlay{transform:translateY(0)}
+.gallery-overlay h3{color:var(--gold);margin-bottom:.3rem;font-size:clamp(1rem,2vw,1.15rem)}
+.gallery-overlay p{color:var(--muted);font-size:.88rem}
+@media(hover:none){.gallery-overlay{transform:translateY(0)}}
+
+/* ====== ABOUT ====== */
+.about-box{
+  max-width:760px;margin:0 auto;
+  background:var(--bg2);padding:clamp(1.5rem,5vw,3rem);
+  border-radius:8px;border:1px solid rgba(212,175,55,.08);
+  box-shadow:0 10px 40px rgba(0,0,0,.3)
+}
+.about-quote{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(1rem,2.5vw,1.25rem);
+  color:var(--text);text-align:center;
+  margin-bottom:3rem;line-height:1.9;padding:0 .5rem
+}
+.about-box h3{color:var(--gold);margin:2rem 0 .8rem;font-size:clamp(1.1rem,3vw,1.45rem)}
+.about-box h3:first-of-type{margin-top:0}
+.about-box p{color:var(--muted);font-size:clamp(.88rem,2vw,1rem);line-height:1.9;margin-bottom:1.4rem}
+.feature-list{list-style:none;margin:1.5rem 0 2rem}
+.feature-list li{
+  padding-left:2rem;position:relative;margin-bottom:.9rem;
+  color:var(--muted);font-size:clamp(.85rem,2vw,.98rem);line-height:1.75
+}
+.feature-list li::before{content:'✓';position:absolute;left:0;color:var(--gold);font-weight:bold}
+
+/* ====== CART ====== */
+.cart-grid{
+  max-width:980px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr;gap:2rem
+}
+.cart-items,.cart-summary{
+  background:var(--bg2);padding:clamp(1.2rem,4vw,2rem);
+  border-radius:8px;border:1px solid rgba(255,255,255,.04)
+}
+.cart-summary{height:fit-content}
+.cart-item{
+  display:flex;align-items:center;gap:1.4rem;
+  padding-bottom:1.5rem;margin-bottom:1.5rem;
+  border-bottom:1px solid rgba(255,255,255,.07)
+}
+.cart-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.cart-item img{
+  width:clamp(70px,12vw,95px);height:clamp(70px,12vw,95px);
+  object-fit:cover;border-radius:6px;flex-shrink:0
+}
+.item-details{flex:1;min-width:0}
+.item-details h3{color:var(--gold);font-size:clamp(.95rem,2.5vw,1.05rem);margin-bottom:.35rem}
+.item-price{font-weight:500;font-size:.95rem}
+.item-actions{display:flex;gap:.9rem;align-items:center;margin-top:.7rem;flex-wrap:wrap}
+.qty-input{
+  width:58px;padding:.32rem .5rem;
+  background:rgba(255,255,255,.05);border:1px solid #444;
+  color:var(--text);text-align:center;border-radius:4px;font-family:var(--sans)
+}
+.remove-btn{color:var(--error);font-size:.8rem;cursor:pointer;letter-spacing:.04em}
+.summary-title{color:var(--gold);margin-bottom:1.5rem;font-size:clamp(1.05rem,2.5vw,1.25rem)}
+.sum-row{display:flex;justify-content:space-between;margin-bottom:.9rem;color:var(--muted);font-size:.88rem}
+.sum-total{
+  display:flex;justify-content:space-between;
+  margin-top:1.4rem;padding-top:1.4rem;
+  border-top:1px solid rgba(255,255,255,.1);
+  font-size:1.05rem;font-weight:500
+}
+
+/* ====== ORDERS ====== */
+.orders-wrap{max-width:780px;margin:0 auto}
+.order-card{
+  background:var(--bg2);border-radius:8px;margin-bottom:2rem;
+  overflow:hidden;border:1px solid rgba(255,255,255,.04);
+  box-shadow:0 4px 20px rgba(0,0,0,.2)
+}
+.order-header{
+  background:#1a1a1a;padding:clamp(.75rem,3vw,1rem) clamp(1rem,3vw,1.5rem);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;
+  border-bottom:1px solid rgba(255,255,255,.07);font-size:.82rem
+}
+.order-header .col{display:flex;flex-direction:column;gap:.18rem}
+.order-header .lbl{color:var(--muted);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase}
+.order-header .val{font-weight:500}
+.badge{
+  display:inline-block;padding:.28rem .75rem;border-radius:20px;
+  font-size:.72rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase
+}
+.badge-ship{background:rgba(76,175,80,.14);color:#4caf50;border:1px solid #4caf50}
+.badge-proc{background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold)}
+.order-body{padding:clamp(1rem,3vw,1.5rem)}
+.del-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.7rem;margin-bottom:1.4rem}
+.del-row h3{color:var(--text);font-size:clamp(.88rem,2.5vw,1rem)}
+.ordered-item{display:flex;align-items:center;gap:1.2rem;margin-bottom:1rem}
+.ordered-item:last-child{margin-bottom:0}
+.ordered-item img{width:clamp(58px,10vw,78px);height:clamp(58px,10vw,78px);object-fit:cover;border-radius:4px;flex-shrink:0}
+.ordered-item h4{color:var(--text);margin-bottom:.25rem;font-size:clamp(.88rem,2vw,.98rem);font-family:var(--sans);font-weight:400}
+.ordered-item p{color:var(--muted);font-size:.82rem}
+
+/* ====== FORMS ====== */
+.auth-wrap{
+  min-height:calc(100vh - var(--nav-h));
+  display:flex;align-items:center;justify-content:center;
+  padding:calc(var(--nav-h)+2rem) 5% 3rem
+}
+.form-box{
+  width:100%;max-width:460px;
+  background:var(--bg2);padding:clamp(1.5rem,5vw,3rem);
+  border-radius:8px;border:1px solid rgba(212,175,55,.1);
+  box-shadow:0 20px 60px rgba(0,0,0,.5)
+}
+.form-box h2{text-align:center;margin-bottom:2rem;color:var(--gold);font-size:clamp(1.4rem,4vw,1.9rem)}
+.fg{margin-bottom:1.4rem}
+.fg label{display:block;margin-bottom:.45rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fg input{
+  width:100%;padding:.82rem 1rem;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+  border-radius:4px;color:var(--text);font-family:var(--sans);font-size:.95rem;outline:none;
+  transition:border-color .3s
+}
+.fg input:focus{border-color:var(--gold)}
+.fg input::placeholder{color:#555}
+.form-link{text-align:center;margin-top:1.8rem;color:var(--muted);font-size:.85rem}
+.form-link a{color:var(--gold)}
+
+/* ====== RESPONSIVE ====== */
+@media(max-width:900px){
+  .hamburger{display:flex}
+  .nav-links{
+    position:fixed;top:0;right:-100%;width:min(300px,78vw);height:100vh;
+    background:#161616;flex-direction:column;justify-content:center;align-items:flex-start;
+    gap:0;padding:2rem;z-index:1000;
+    transition:right .35s cubic-bezier(.4,0,.2,1);
+    border-left:1px solid rgba(212,175,55,.13)
+  }
+  .nav-links.open{right:0}
+  .nav-links li{width:100%;border-bottom:1px solid rgba(255,255,255,.05)}
+  .nav-links a,.nav-links button.nav-btn{display:block;padding:1rem 0;font-size:.88rem}
+  .nav-links li:last-child{border-bottom:none}
+  .nav-links li:last-child .btn{margin-top:1.2rem;display:inline-block;padding:.65rem 1.4rem;width:auto}
+
+  .hero{flex-direction:column;text-align:center;min-height:auto;padding-bottom:4rem}
+  .hero-content{max-width:100%}
+  .hero-img{transform:none;max-width:380px}
+  .hero-img:hover{transform:scale(1.02)}
+  .glow{display:none}
+
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .cart-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:560px){
+  .page-body{padding-left:4%;padding-right:4%}
+  .gallery-grid{grid-template-columns:1fr;gap:1rem}
+  .gallery-item{aspect-ratio:4/3}
+  .cart-item{flex-direction:column;align-items:flex-start}
+  .cart-item img{width:100%;height:180px}
+  .order-header{flex-direction:column}
+  .hero-img{max-width:100%}
+  .featured-section{padding-left:4%;padding-right:4%}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="navigate('home')">LUX WATCHES</div>
+  <button class="hamburger" id="ham" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-overlay" id="overlay"></div>
+  <ul class="nav-links" id="navLinks">
+    <li><button class="nav-btn" onclick="navigate('home')" data-page="home">Home</button></li>
+    <li><button class="nav-btn" onclick="navigate('gallery')" data-page="gallery">Gallery</button></li>
+    <li><button class="nav-btn" onclick="navigate('about')" data-page="about">About</button></li>
+    <li><button class="nav-btn" onclick="navigate('cart')" data-page="cart">Cart</button></li>
+    <li><button class="nav-btn" onclick="navigate('orders')" data-page="orders">Orders</button></li>
+    <li><button class="btn nav-btn" onclick="navigate('login')" data-page="login" style="padding:.48rem 1rem">Login</button></li>
+  </ul>
+</nav>
+
+<!-- ===== HOME ===== -->
+<div id="page-home" class="page active">
+  <section class="hero fade-in">
+    <div class="glow"></div>
+    <div class="hero-content">
+      <h1>Mastering Time,<br><span style="color:var(--gold)">Defining Elegance.</span></h1>
+      <p>Discover the finest collection of luxury timepieces crafted for precision, durability, and a phenomenal sense of style.</p>
+      <button class="btn" onclick="navigate('gallery')">Explore Collection</button>
+    </div>
+    <div class="hero-img-wrap">
+      <img src="hero.png" alt="Luxury Mechanical Watch" class="hero-img">
+    </div>
+  </section>
+  <section class="featured-section">
+    <h2 class="section-title">Featured Timepieces</h2>
+    <div class="featured-grid">
+      <div class="watch-card fade-in" style="animation-delay:.2s">
+        <img src="gallery1.png" alt="Minimalist Aura">
+        <div class="watch-info">
+          <h3>The Minimalist Aura</h3>
+          <p>$450.00</p>
+          <button class="btn" onclick="navigate('cart')" style="padding:.5rem 1rem">Add to Cart</button>
+        </div>
+      </div>
+      <div class="watch-card fade-in" style="animation-delay:.4s">
+        <img src="gallery2.png" alt="Carbon Chrono">
+        <div class="watch-info">
+          <h3>Carbon Chrono</h3>
+          <p>$805.00</p>
+          <button class="btn" onclick="navigate('cart')" style="padding:.5rem 1rem">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== GALLERY ===== -->
+<div id="page-gallery" class="page">
+  <div class="page-body">
+    <h2 class="section-title fade-in">The Collection</h2>
+    <p class="gallery-intro fade-in">Browse our meticulously curated gallery of luxury timepieces. Every watch represents the pinnacle of horological achievement.</p>
+    <div class="gallery-grid fade-in" style="animation-delay:.15s">
+      <div class="gallery-item">
+        <img src="hero.png" alt="The Prestige">
+        <div class="gallery-overlay">
+          <h3>The Prestige</h3>
+          <p>$1,200.00</p>
+          <button class="btn" onclick="navigate('cart')" style="margin-top:.75rem;padding:.38rem .9rem">Add to Cart</button>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="gallery1.png" alt="Minimalist Aura">
+        <div class="gallery-overlay">
+          <h3>Minimalist Aura</h3>
+          <p>$450.00</p>
+          <button class="btn" onclick="navigate('cart')" style="margin-top:.75rem;padding:.38rem .9rem">Add to Cart</button>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="gallery2.png" alt="Carbon Chrono">
+        <div class="gallery-overlay">
+          <h3>Carbon Chrono</h3>
+          <p>$895.00</p>
+          <button class="btn" onclick="navigate('cart')" style="margin-top:.75rem;padding:.38rem .9rem">Add to Cart</button>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="W1.webp" alt="Prestige Rose Gold" style="filter:hue-rotate(45deg)">
+        <div class="gallery-overlay">
+          <h3>The Prestige (Rose Gold)</h3>
+          <p>$1,350.00</p>
+          <button class="btn" onclick="navigate('cart')" style="margin-top:.75rem;padding:.38rem .9rem">Add to Cart</button>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="W2.jpg" alt="Obsidian Aura" style="filter:invert(1) hue-rotate(180deg)">
+        <div class="gallery-overlay">
+          <h3>Obsidian Aura</h3>
+          <p>$475.00</p>
+          <button class="btn" onclick="navigate('cart')" style="margin-top:.75rem;padding:.38rem .9rem">Add to Cart</button>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="W3.jpg" alt="Neon Chrono" style="filter:saturate(2)">
+        <div class="gallery-overlay">
+          <h3>Neon Chrono</h3>
+          <p>$920.00</p>
+          <button class="btn" onclick="navigate('cart')" style="margin-top:.75rem;padding:.38rem .9rem">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<div id="page-about" class="page">
+  <div class="page-body">
+    <h2 class="section-title fade-in">Our Heritage</h2>
+    <div class="about-box fade-in" style="animation-delay:.1s">
+      <p class="about-quote">"Time is not measured by clocks, but by the moments that take our breath away. Lux Watches exists to companion those moments."</p>
+      <h3>The Beginning</h3>
+      <p>Founded on the uncompromising pursuit of precision, Lux Watches began as an intimate atelier dedicated to horological excellence. Our founders believed that a watch is more than merely an instrument to tell time—it is a statement of intent, a piece of mechanical art, and an heirloom to be passed through generations.</p>
+      <h3>Unmatched Craftsmanship</h3>
+      <p>Every timepiece is hand-assembled by master watchmakers with decades of experience. We source only the finest materials from around the globe: surgical-grade stainless steel, scratch-resistant sapphire crystal, and premium, ethically-sourced leathers.</p>
+      <ul class="feature-list">
+        <li><strong>Sapphire Crystal Face:</strong> Impervious to scratches under normal wear.</li>
+        <li><strong>Automatic Movement:</strong> Intricate mechanical hearts powered by the kinetic motion of your wrist.</li>
+        <li><strong>Water Resistance:</strong> Engineering that withstands up to 10 ATM.</li>
+        <li><strong>Luminescent Details:</strong> SuperLuminova components for unmatched readability in low light.</li>
+      </ul>
+      <h3>Our Promise</h3>
+      <p>We stand behind the engineering of every watch we sell. When you acquire a Lux Watches timepiece, you enter a lifetime relationship defined by spectacular customer service and an industry-leading warranty that protects your investment.</p>
+      <div style="text-align:center;margin-top:2.5rem">
+        <button class="btn" onclick="navigate('gallery')">View The Collection</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CART ===== -->
+<div id="page-cart" class="page">
+  <div class="page-body">
+    <h2 class="section-title fade-in">Your Cart</h2>
+    <div class="cart-grid fade-in" style="animation-delay:.1s">
+      <div class="cart-items">
+        <div class="cart-item">
+          <img src="hero.png" alt="The Prestige">
+          <div class="item-details">
+            <h3>The Prestige</h3>
+            <p class="item-price">$1,200.00</p>
+            <div class="item-actions">
+              <input type="number" class="qty-input" value="1" min="1">
+              <span class="remove-btn">Remove</span>
+            </div>
+          </div>
+        </div>
+        <div class="cart-item">
+          <img src="gallery1.png" alt="Minimalist Aura">
+          <div class="item-details">
+            <h3>Minimalist Aura</h3>
+            <p class="item-price">$450.00</p>
+            <div class="item-actions">
+              <input type="number" class="qty-input" value="1" min="1">
+              <span class="remove-btn">Remove</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cart-summary">
+        <h3 class="summary-title">Order Summary</h3>
+        <div class="sum-row"><span>Subtotal</span><span>$1,650.00</span></div>
+        <div class="sum-row"><span>Shipping</span><span>Free</span></div>
+        <div class="sum-row"><span>Taxes (Estimated)</span><span>$115.50</span></div>
+        <div class="sum-total"><span>Total</span><span>$1,765.50</span></div>
+        <button class="btn btn-block" onclick="navigate('orders')" style="margin-top:1.5rem">Checkout Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ORDERS ===== -->
+<div id="page-orders" class="page">
+  <div class="page-body">
+    <h2 class="section-title fade-in">Order History</h2>
+    <div class="orders-wrap fade-in" style="animation-delay:.1s">
+
+      <div class="order-card">
+        <div class="order-header">
+          <div class="col"><span class="lbl">Order Placed</span><span class="val">October 12, 2026</span></div>
+          <div class="col"><span class="lbl">Total</span><span class="val">$1,765.50</span></div>
+          <div class="col"><span class="lbl">Order #</span><span class="val">DW-9948271</span></div>
+        </div>
+        <div class="order-body">
+          <div class="del-row">
+            <h3>Delivery Status</h3>
+            <span class="badge badge-proc">Processing</span>
+          </div>
+          <div class="ordered-item">
+            <img src="hero.png" alt="The Prestige">
+            <div><h4>The Prestige</h4><p>Qty: 1 | Price: $1,200.00</p></div>
+          </div>
+          <div class="ordered-item">
+            <img src="gallery1.png" alt="Minimalist Aura">
+            <div><h4>Minimalist Aura</h4><p>Qty: 1 | Price: $450.00</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-card">
+        <div class="order-header">
+          <div class="col"><span class="lbl">Order Placed</span><span class="val">March 4, 2024</span></div>
+          <div class="col"><span class="lbl">Total</span><span class="val">$895.00</span></div>
+          <div class="col"><span class="lbl">Order #</span><span class="val">DW-1104824</span></div>
+        </div>
+        <div class="order-body">
+          <div class="del-row">
+            <h3>Delivered on March 10, 2024</h3>
+            <span class="badge badge-ship">Delivered</span>
+          </div>
+          <div class="ordered-item">
+            <img src="gallery2.png" alt="Carbon Chrono">
+            <div><h4>Carbon Chrono</h4><p>Qty: 1 | Price: $895.00</p></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== LOGIN ===== -->
+<div id="page-login" class="page">
+  <div class="auth-wrap fade-in">
+    <div class="form-box">
+      <h2>Welcome Back</h2>
+      <form onsubmit="navigate('home');return false">
+        <div class="fg">
+          <label for="l-email">Email Address</label>
+          <input type="email" id="l-email" required placeholder="name@example.com">
+        </div>
+        <div class="fg">
+          <label for="l-pass">Password</label>
+          <input type="password" id="l-pass" required minlength="8" placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-block" style="margin-top:1rem">Sign In</button>
+      </form>
+      <p class="form-link">Don't have an account? <a href="#" onclick="navigate('signup');return false">Create one here</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SIGNUP ===== -->
+<div id="page-signup" class="page">
+  <div class="auth-wrap fade-in">
+    <div class="form-box">
+      <h2>Create Account</h2>
+      <form onsubmit="navigate('login');return false">
+        <div class="fg">
+          <label for="s-name">Full Name</label>
+          <input type="text" id="s-name" required pattern="[A-Za-z\s]{3,50}" placeholder="John Doe" title="Name must be 3–50 alphabetic characters.">
+        </div>
+        <div class="fg">
+          <label for="s-email">Email Address</label>
+          <input type="email" id="s-email" required placeholder="name@example.com">
+        </div>
+        <div class="fg">
+          <label for="s-pass">Password</label>
+          <input type="password" id="s-pass" required pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" placeholder="••••••••" title="Min 8 chars, one uppercase, one lowercase, one number.">
+        </div>
+        <button type="submit" class="btn btn-block" style="margin-top:1rem">Sign Up</button>
+      </form>
+      <p class="form-link">Already have an account? <a href="#" onclick="navigate('login');return false">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+function navigate(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+page);
+  if(el){el.classList.add('active');window.scrollTo(0,0)}
+  document.querySelectorAll('[data-page]').forEach(btn=>{
+    btn.classList.toggle('active',btn.dataset.page===page)
+  });
+  closeMenu();
+}
+
+const ham=document.getElementById('ham');
+const nav=document.getElementById('navLinks');
+const ov=document.getElementById('overlay');
+
+function closeMenu(){
+  ham.classList.remove('open');
+  nav.classList.remove('open');
+  ov.classList.remove('open');
+  document.body.style.overflow='';
+}
+
+ham.addEventListener('click',()=>{
+  const isOpen=nav.classList.toggle('open');
+  ham.classList.toggle('open',isOpen);
+  ov.classList.toggle('open',isOpen);
+  document.body.style.overflow=isOpen?'hidden':'';
+});
+ov.addEventListener('click',closeMenu);
+</script>
+</body>
+</html>
